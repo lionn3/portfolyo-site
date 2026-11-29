@@ -1,0 +1,100 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../styles/global.css';
+import Player from '../components/Player.astro';
+import T from '../components/T.astro';
+import { site } from '../data/site.js';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string;
+  jsonLd?: object;
+}
+const { title, description, image = '/covers/fine-flow-1280.jpg', jsonLd } = Astro.props;
+const canonical = new URL(Astro.url.pathname, site.url);
+const ogImage = new URL(image, site.url);
+const L = site.links;
+---
+<!doctype html>
+<html lang="en" data-lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <meta name="theme-color" content="#0d0a16" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap"
+      rel="stylesheet"
+    />
+    {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>}
+    <script is:inline>
+      // Dil tercihini boyamadan önce uygula; sayfa geçişlerinde (ClientRouter) tekrar uygula.
+      (function () {
+        function apply() {
+          try {
+            var l = localStorage.getItem('lang');
+            if (l === 'fr' || l === 'en') {
+              document.documentElement.dataset.lang = l;
+              document.documentElement.lang = l;
+            }
+          } catch (e) {}
+        }
+        apply();
+        document.addEventListener('astro:after-swap', apply);
+      })();
+    </script>
+    <ClientRouter />
+  </head>
+  <body>
+    <a class="skip" href="#main"><T en="Skip to content" fr="Aller au contenu" /></a>
+    <header class="wrap site-nav">
+      <a class="wordmark" href="/">Arhan Bora Egemen</a>
+      <nav class="nav-right" aria-label="Main">
+        <ul class="nav-links">
+          <li><a href="/#works"><T en="Works" fr="Projets" /></a></li>
+          <li><a href="/#releases"><T en="Releases" fr="Sorties" /></a></li>
+          <li><a href="/#about"><T en="About" fr="À propos" /></a></li>
+        </ul>
+        <div class="lang" role="group" aria-label="Language">
+          <button type="button" data-lang-set="en" aria-pressed="true">EN</button>
+          <button type="button" data-lang-set="fr" aria-pressed="false">FR</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <slot />
+    </main>
+
+    <footer class="wrap site-footer">
+      <p class="meta">
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+      <ul class="footer-links">
+        <li><a href={L.spotify.url} target="_blank" rel="noopener">{L.spotify.label}</a></li>
+        <li><a href={L.apple.url} target="_blank" rel="noopener">{L.apple.label}</a></li>
+        <li><a href={L.youtube.url} target="_blank" rel="noopener">{L.youtube.label}</a></li>
+        <li><a href={L.instagram.url} target="_blank" rel="noopener">{L.instagram.label}</a></li>
+        <li><a href={L.itch.url} target="_blank" rel="noopener">{L.itch.label}</a></li>
+        <li><a href={L.tiyatrolar.url} target="_blank" rel="noopener">{L.tiyatrolar.label}</a></li>
+        <li><a href={L.github.url} target="_blank" rel="noopener">{L.github.label}</a></li>
+      </ul>
+    </footer>
+
+    <Player />
+  </body>
+</html>

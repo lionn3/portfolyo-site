@@ -1,0 +1,18 @@
+---
+import T from './T.astro';
+import { getMeta, fmtTime } from '../lib/waveform.js';
+interface Props { pads: { title: {en:string;fr:string}; hint: {en:string;fr:string}; items: { label: {en:string;fr:string}; src: string }[] } }
+const { pads } = Astro.props;
+---
+<section class="pads" aria-labelledby="pads-title">
+  <h2 class="h3" id="pads-title"><T en={pads.title.en} fr={pads.title.fr} /></h2>
+  <p class="meta"><T en={pads.hint.en} fr={pads.hint.fr} /></p>
+  <div class="pad-row">
+    {pads.items.map((p) => (
+      <button type="button" class="pad" data-pad data-src={p.src}>
+        <span class="pad-label"><T en={p.label.en} fr={p.label.fr} /></span>
+        <span class="pad-time">{fmtTime(getMeta(p.src).duration)}</span>
+      </button>
+    ))}
+  </div>
+</section>

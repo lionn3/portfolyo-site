@@ -1,0 +1,22 @@
+---
+import { coverSrc, coverSize } from '../lib/covers.js';
+
+interface Props {
+  id: string;
+  name: string;
+  width?: 640 | 1280;
+  alt?: string;
+  class?: string;
+  eager?: boolean;
+}
+const { id, name, width = 640, alt = '', class: extra = '', eager = false } = Astro.props;
+const src = coverSrc(id, width);
+const size = coverSize(id, width);
+const initials = name.split(/\s+/).map((w) => w[0]).join('').slice(0, 3);
+---
+{src && size ? (
+  <img class={`cover ${extra}`} src={src} width={size.width} height={size.height} alt={alt}
+       loading={eager ? 'eager' : 'lazy'} decoding="async" />
+) : (
+  <div class={`cover cover-missing ${extra}`} aria-hidden="true"><span>{initials}</span></div>
+)}

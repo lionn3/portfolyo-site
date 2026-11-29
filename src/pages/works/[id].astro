@@ -1,0 +1,100 @@
+---
+import Base from '../../layouts/Base.astro';
+import T from '../../components/T.astro';
+import Cover from '../../components/Cover.astro';
+import CueRow from '../../components/CueRow.astro';
+import Pads from '../../components/Pads.astro';
+import { projects, displayName } from '../../data/projects.js';
+import { coverSrc } from '../../lib/covers.js';
+import { getMeta } from '../../lib/waveform.js';
+
+export function getStaticPaths() {
+  return projects.map((project, i) => ({
+    params: { id: project.id },
+    props: { project, prev: projects[i - 1] ?? null, next: projects[i + 1] ?? null },
+  }));
+}
+
+const { project: p, prev, next } = Astro.props;
+const name = displayName(p);
+const queueId = `queue-${p.id}`;
+const totalSec = p.tracks.reduce((s, t) => s + getMeta(t.src).duration, 0);
+const og = coverSrc(p.id, 1280) ?? '/covers/fine-flow-1280.jpg';
+---
+<Base
+  title={`${p.name} – Arhan Bora Egemen`}
+  description={p.summary.en}
+  image={og}
+>
+  <div class="wrap" data-kind={p.kind}>
+    <a class="back" href="/#works"><T en="All works" fr="Tous les projets" /></a>
+
+    <section class="project-head">
+      <div>
+        <h1 class="display">{p.name}</h1>
+        {p.translation && <p class="translation"><T en={p.translation.en} fr={p.translation.fr} /></p>}
+        <p class="prose"><T en={p.summary.en} fr={p.summary.fr} /></p>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" data-play-all={queueId}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>
+            <T en="Play all" fr="Tout écouter" />
+          </button>
+          {p.link && <a class="btn" href={p.link.url} target="_blank" rel="noopener">{p.link.label}</a>}
+        </div>
+      </div>
+      <div class="project-cover">
+        <Cover id={p.id} name={p.name} width={1280} eager alt={`Cover art for ${p.name}`} />
+      </div>
+    </section>
+
+    <div class="project-body">
+      <div>
+        <div class="cuesheet" id={queueId} data-queue>
+          {p.tracks.map((t) => (
+            <CueRow src={t.src} title={t.title} cue={t.cue} project={name} coverId={p.id} kind={p.kind} />
+          ))}
+        </div>
+
+        {p.pads && <Pads pads={p.pads} />}
+
+        {p.notes && p.notes.length > 0 && (
+          <section class="notes">
+            <h2 class="h3"><T en="Process" fr="Processus" /></h2>
+            <div class="prose">
+              {p.notes.map((n) => <p><T en={n.en} fr={n.fr} /></p>)}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <dl class="details">
+        <div><dt><T en="Role" fr="Rôle" /></dt><dd><T en={p.role.en} fr={p.role.fr} /></dd></div>
+        <div><dt><T en="Production" fr="Production" /></dt><dd>{p.event}</dd></div>
+        <div><dt><T en="Year" fr="Année" /></dt><dd>{p.year}</dd></div>
+        {p.platform && <div><dt><T en="Platform" fr="Plateforme" /></dt><dd><T en={p.platform.en} fr={p.platform.fr} /></dd></div>}
+        <div>
+          <dt><T en="Music and sound" fr="Contenu" /></dt>
+          <dd><T en={`${p.tracks.length} cues, ${Math.max(1, Math.round(totalSec / 60))} min`} fr={`${p.tracks.length} morceaux, ${Math.max(1, Math.round(totalSec / 60))} min`} /></dd>
+        </div>
+        {p.tools && p.tools.length > 0 && (
+          <div><dt><T en="Tools" fr="Outils" /></dt><dd><ul>{p.tools.map((t) => <li>{t}</li>)}</ul></dd></div>
+        )}
+      </dl>
+    </div>
+
+    <nav class="pager" aria-label="Projects">
+      {prev && (
+        <a class="prev" href={`/works/${prev.id}`}>
+          <span class="meta"><T en="Previous" fr="Précédent" /></span>
+          <span class="name">{prev.name}</span>
+        </a>
+      )}
+      {next && (
+        <a class="next" href={`/works/${next.id}`}>
+          <span class="meta"><T en="Next" fr="Suivant" /></span>
+          <span class="name">{next.name}</span>
+        </a>
+      )}
+    </nav>
+  </div>
+</Base>

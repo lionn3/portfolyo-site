@@ -1,0 +1,43 @@
+---
+import { audioMeta } from '../lib/waveform.js';
+const metaJson = JSON.stringify(audioMeta);
+---
+<div class="player" id="player" transition:persist="player" hidden>
+  <audio id="audio" preload="metadata"></audio>
+  <div class="player-inner">
+    <div class="player-ctrl">
+      <button type="button" class="icon-btn" id="p-prev" aria-label="Previous track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h2v14H6zM20 5.5v13a.8.8 0 0 1-1.25.66L9.5 12.66a.8.8 0 0 1 0-1.32l9.25-6.5A.8.8 0 0 1 20 5.5z"/></svg>
+      </button>
+      <button type="button" class="play play-main" id="p-toggle" aria-label="Play">
+        <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>
+        <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"/></svg>
+      </button>
+      <button type="button" class="icon-btn" id="p-next" aria-label="Next track">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5.5v13a.8.8 0 0 0 1.25.66l9.25-6.5a.8.8 0 0 0 0-1.32l-9.25-6.5A.8.8 0 0 0 4 5.5z"/></svg>
+      </button>
+    </div>
+    <div class="player-now">
+      <div class="player-title" id="p-title"></div>
+      <div class="player-project" id="p-project"></div>
+    </div>
+    <div class="player-scrub">
+      <span class="time" id="p-cur">0:00</span>
+      <div class="wave wave-player" id="p-wave" role="slider" tabindex="0" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+        <svg class="wave-base" viewBox="0 0 192 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path id="p-wave-base" d="" /></svg>
+        <svg class="wave-fill" viewBox="0 0 192 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path id="p-wave-fill" d="" /></svg>
+      </div>
+      <span class="time" id="p-dur">0:00</span>
+    </div>
+    <label class="player-vol">
+      <span class="sr-only">Volume</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5v5h3.5L11 19V5L6.5 9.5H3zm12.5 2.5a4 4 0 0 0-2.5-3.7v7.4a4 4 0 0 0 2.5-3.7z"/></svg>
+      <input type="range" id="p-vol" min="0" max="1" step="0.05" value="0.85" />
+    </label>
+  </div>
+  <script is:inline type="application/json" id="audio-meta" set:html={metaJson}></script>
+</div>
+
+<script>
+  import '../scripts/player.js';
+</script>

@@ -1,0 +1,6 @@
+---
+// İki dilli metin: aktif dile göre CSS ile gösterilir (html[data-lang]).
+interface Props { en: string; fr: string }
+const { en, fr } = Astro.props;
+---
+<span class="l-en" lang="en">{en}</span><span class="l-fr" lang="fr">{fr}</span>

@@ -1,0 +1,37 @@
+---
+import Wave from './Wave.astro';
+import T from './T.astro';
+import Cover from './Cover.astro';
+import { getMeta, fmtTime } from '../lib/waveform.js';
+import { coverSrc } from '../lib/covers.js';
+
+interface Props {
+  src: string;
+  title: string;
+  cue?: { en: string; fr: string };
+  project: { en: string; fr: string };
+  coverId?: string;
+  kind: 'stage' | 'game' | 'release';
+  variant?: 'list' | 'feature' | 'release';
+  coverName?: string;
+}
+const { src, title, cue, project, coverId, kind, variant = 'list', coverName } = Astro.props;
+const duration = getMeta(src).duration;
+const cover = coverId ? coverSrc(coverId, 640) : null;
+---
+<div class={`cue cue-${variant}`} data-track data-src={src} data-title={title}
+     data-project-en={project.en} data-project-fr={project.fr} data-cover={cover ?? ''} data-kind={kind}>
+  {variant === 'release' && coverId && (
+    <Cover id={coverId} name={coverName ?? title} class="cue-cover" />
+  )}
+  <button type="button" class="play" data-play aria-label={`Play ${title}`}>
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z"/></svg>
+  </button>
+  <div class="cue-text">
+    <div class="cue-title">{title}</div>
+    {cue && <div class="cue-label"><T en={cue.en} fr={cue.fr} /></div>}
+  </div>
+  <Wave src={src} />
+  <div class="cue-time">{fmtTime(duration)}</div>
+</div>

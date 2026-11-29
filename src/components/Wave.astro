@@ -1,0 +1,9 @@
+---
+import { getMeta, wavePath } from '../lib/waveform.js';
+interface Props { src: string }
+const d = wavePath(getMeta(Astro.props.src).peaks);
+---
+<span class="wave" data-wave>
+  <svg class="wave-base" viewBox="0 0 192 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={d} /></svg>
+  <svg class="wave-fill" viewBox="0 0 192 32" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d={d} /></svg>
+</span>
