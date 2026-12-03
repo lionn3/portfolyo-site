@@ -28,18 +28,18 @@ const jsonLd = {
 };
 ---
 <Base
-  title="Arhan Bora Egemen - Composer and sound designer"
+  title="Arhan Bora Egemen"
   description="Music and sound design for theater and games, by Arhan Bora Egemen. Scores, ambience and sound effects, with every cue playable."
   jsonLd={jsonLd}
 >
   <section class="wrap hero">
     <h1 class="display">
-      <T en="Music and sound for the stage and for games." fr="Musique et sound design pour la scène et le jeu vidéo." />
+      <T en="Music and sound" fr="Musique et son" />
     </h1>
     <p class="prose hero-lede">
       <T
-        en="I'm Arhan, a composer and sound designer in Paris. I write scores, build sound worlds and record what's missing."
-        fr="Je suis Arhan, compositeur et sound designer à Paris. J'écris des partitions, je construis des univers sonores et j'enregistre ce qui manque."
+        en="I'm Arhan, a composer and sound designer. I write scores, record and shape sound."
+        fr="Je suis Arhan, compositeur et sound designer. J'écris de la musique originale, j'enregistre et façonne le son."
       />
     </p>
 
@@ -62,7 +62,7 @@ const jsonLd = {
   <section class="wrap section" id="works">
     <div class="section-head">
       <h2 class="h2"><T en="Works" fr="Projets" /></h2>
-      <p class="meta"><T en="Each project has its own page with every cue to play." fr="Chaque projet a sa propre page, avec tous les morceaux à écouter." /></p>
+      <p class="meta"><T en="" fr="" /></p>
     </div>
     <div class="works-list">
       {groups.map((g) => (
@@ -93,11 +93,11 @@ const jsonLd = {
     <div class="section-head">
       <h2 class="h2"><T en="Releases" fr="Sorties" /></h2>
       <p class="meta">
-        <T en="My own music, also on" fr="Ma propre musique, aussi sur" />
+        <T en="Also on" fr="Aussi sur" />
         {' '}<a href={L.spotify.url} target="_blank" rel="noopener">{L.spotify.label}</a>,
-        {' '}<a href={L.apple.url} target="_blank" rel="noopener">{L.apple.label}</a>
-        {' '}<T en="and" fr="et" />
-        {' '}<a href={L.youtube.url} target="_blank" rel="noopener">{L.youtube.label}</a>.
+        {' '}<a href={L.apple.url} target="_blank" rel="noopener">{L.apple.label}</a>,
+        {' '}<a href={L.youtube.url} target="_blank" rel="noopener">{L.youtube.label}</a>
+        {' '}<T en="and other streaming platforms." fr="et d'autres plateformes." />
       </p>
     </div>
     <div class="cuesheet" id="releases-queue" data-queue>
@@ -115,20 +115,26 @@ const jsonLd = {
         <div class="prose" style="margin-top:1.5rem">
           <p>
             <T
-              en="I'm a composer and sound designer in Paris, in my third year of a musicology degree at Sorbonne Université. I write scores for theater and games, and I record, process and edit the sounds around them."
-              fr="Je suis compositeur et sound designer à Paris, en troisième année de licence de musicologie à Sorbonne Université. J'écris de la musique pour le théâtre et le jeu vidéo, et j'enregistre, traite et monte les sons qui l'entourent."
+              en="Hello! I'm Arhan."
+              fr="Bonjour ! Je suis Arhan."
             />
           </p>
           <p>
             <T
-              en="I'm drawn to the acoustics of sound as much as to composition, and I like projects where arrangement, production and sound design are part of the same job."
-              fr="L'acoustique m'attire autant que la composition, et j'aime les projets où arrangement, production et sound design relèvent d'un même travail."
+              en="I'm in my third year of a musicology degree at Sorbonne Université. I compose music and design sound for interactive media and stage, and release my own music."
+              fr="Je suis en troisième année de licence de musicologie à Sorbonne Université. Je compose de la musique et je fais du sound design pour les médias interactifs et la scène, et je publie ma propre musique."
             />
           </p>
           <p>
             <T
-              en="Open to collaborations: scoring, interactive audio implementation and sound design for the stage, in Paris and internationally."
-              fr="Ouvert aux collaborations : composition de bandes originales, intégration audio interactive et sound design pour la scène, à Paris et à l'international."
+              en="I picked up the piano when I was eight and naturally grew into writing and producing music. Today, I'm most interested in how a piece comes together as a whole: the arrangement, the sound itself, and how acoustics and physics shape what a listener actually hears."
+              fr="J'ai commencé le piano à huit ans, puis j'ai naturellement évolué vers l'écriture et la production musicales. Aujourd'hui, ce qui m'intéresse le plus, c'est la façon dont un morceau se construit dans son ensemble : l'arrangement, le son lui-même et la manière dont l'acoustique et la physique façonnent ce que l'auditeur entend."
+            />
+          </p>
+          <p>
+            <T
+              en="If you're working on a creative project and want to collaborate, feel free to reach out!"
+              fr="Si vous travaillez sur un projet créatif et souhaitez collaborer, n'hésitez pas à me contacter !"
             />
           </p>
         </div>

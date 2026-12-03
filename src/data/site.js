@@ -11,10 +11,10 @@ export const site = {
     tiyatrolar: { label: 'tiyatrolar.com.tr', url: 'https://tiyatrolar.com.tr/arhan-bora-egemen' },
     github: { label: 'GitHub', url: 'https://github.com/lionn3' },
   },
-  tools: ['Ableton Live 12 Suite', 'FL Studio', 'ReaPlugs DSP', 'Sound design and foley'],
-  toolsFr: ['Ableton Live 12 Suite', 'FL Studio', 'ReaPlugs DSP', 'Sound design et foley'],
+  tools: [],
+  toolsFr: [],
   domains: {
-    en: ['Interactive game loops', 'Theatrical cues', 'Formal musicology', 'Acoustic arrangement'],
-    fr: ['Boucles de jeu interactives', 'Repères de théâtre', 'Musicologie formelle', 'Arrangement acoustique'],
+    en: [],
+    fr: [],
   },
 };

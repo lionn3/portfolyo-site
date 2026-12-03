@@ -16,7 +16,7 @@
 /** @type {Record<'stage'|'game', L>} */
 export const kindLabel = {
   stage: { en: 'Stage', fr: 'Scène' },
-  game: { en: 'Games', fr: 'Jeux vidéo' },
+  game: { en: 'Video Games', fr: 'Jeux Vidéo' },
 };
 
 export const projects = [
@@ -26,7 +26,7 @@ export const projects = [
     translation: { en: 'King of the Courtyard', fr: 'Le Roi de la Cour' },
     kind: 'stage',
     role: { en: 'Original Soundtrack & Sound Design', fr: 'Musique Originale et Création Sonore' },
-    event: 'Animus Tiyatro – Short Fest, Pax Sahne',
+    event: 'Animus Tiyatro - Short Fest, Pax Sahne',
     year: 2026,
     summary: {
       en: 'Original dramatic score and atmospheric cues for a one-act tragedy contrasting childhood games in a village courtyard with the harsh reality behind locked doors.',
@@ -49,7 +49,7 @@ export const projects = [
     translation: { en: 'Soviet Flower Lab', fr: 'Laboratoire Soviétique' },
     kind: 'stage',
     role: { en: 'Original Soundtrack & Sound Design', fr: 'Musique Originale et Création Sonore' },
-    event: 'Animus Tiyatro – Short Fest, Pax Sahne',
+    event: 'Animus Tiyatro - Short Fest, Pax Sahne',
     year: 2026,
     summary: {
       en: 'Original music and sound design exploring the blurred boundary between plant sentience, scientific ethics, and state authority.',
