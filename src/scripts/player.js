@@ -196,6 +196,15 @@ el.prev.addEventListener('click', () => {
   if (audio.currentTime > 3) audio.currentTime = 0;
   else step(-1);
 });
+/* ---------- döngü (loop) ---------- */
+// audio.loop açıkken 'ended' olayı tetiklenmez: parça bitince kendiliğinden başa sarar, sıra ilerlemez.
+function setLoop(on) {
+  audio.loop = on;
+  try { localStorage.setItem('loop', on ? '1' : '0'); } catch (_) { /* yoksay */ }
+  syncUI();
+}
+el.loop.addEventListener('click', () => setLoop(!audio.loop));
+try { audio.loop = localStorage.getItem('loop') === '1'; } catch (_) { /* yoksay */ }
 audio.volume = Number(el.vol.value);
 el.vol.addEventListener('input', () => { audio.volume = Number(el.vol.value); });
 
