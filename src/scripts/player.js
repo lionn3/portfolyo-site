@@ -12,8 +12,8 @@ const player = $('player');
 const meta = JSON.parse($('audio-meta')?.textContent || '{}');
 
 const UI = {
-  en: { play: 'Play', pause: 'Pause', error: 'This track could not be loaded.' },
-  fr: { play: 'Lire', pause: 'Pause', error: "Ce morceau n'a pas pu être chargé." },
+  en: { play: 'Play', pause: 'Pause', error: 'This track could not be loaded.', loopOn: 'Loop: on', loopOff: 'Loop: off' },
+  fr: { play: 'Lire', pause: 'Pause', error: "Ce morceau n'a pas pu être chargé.", loopOn: 'Boucle : activée', loopOff: 'Boucle : désactivée' },
 };
 const lang = () => (document.documentElement.dataset.lang === 'fr' ? 'fr' : 'en');
 
@@ -24,7 +24,7 @@ const el = {
   toggle: $('p-toggle'), prev: $('p-prev'), next: $('p-next'),
   title: $('p-title'), project: $('p-project'),
   cur: $('p-cur'), dur: $('p-dur'), wave: $('p-wave'),
-  waveBase: $('p-wave-base'), waveFill: $('p-wave-fill'), vol: $('p-vol'),
+  waveBase: $('p-wave-base'), waveFill: $('p-wave-fill'), vol: $('p-vol'), loop: $('p-loop'),
 };
 
 const clamp01 = (n) => Math.min(1, Math.max(0, n));
@@ -127,6 +127,8 @@ function syncUI() {
   const t = UI[lang()];
   player.classList.toggle('is-playing', playing);
   el.toggle.setAttribute('aria-label', playing ? t.pause : t.play);
+  el.loop.setAttribute('aria-pressed', String(audio.loop));
+  el.loop.setAttribute('aria-label', audio.loop ? t.loopOn : t.loopOff);
   el.prev.disabled = state.index <= 0;
   el.next.disabled = state.index < 0 || state.index >= state.queue.length - 1;
   if (item) el.project.textContent = state.failed ? t.error : item.project[lang()];

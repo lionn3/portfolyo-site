@@ -25,7 +25,7 @@ export const projects = [
     name: 'Avlunun Kralı',
     translation: { en: 'King of the Courtyard', fr: 'Le Roi de la Cour' },
     kind: 'stage',
-    role: { en: 'Score and ambience', fr: 'Musique et ambiances' },
+    role: { en: 'Original Soundtrack & Sound Design', fr: 'Musique Originale et Création Sonore' },
     event: 'Animus Tiyatro – Short Fest, Pax Sahne',
     year: 2026,
     summary: {
@@ -34,12 +34,12 @@ export const projects = [
     },
     link: { url: 'https://tiyatrolar.com.tr/tiyatro/avlunun-krali', label: 'tiyatrolar.com.tr' },
     tracks: [
+      { title: 'Prologue', src: '/avlunun_krali/prologue.mp3', cue: { en: 'Rising, unsettling intro (main theme starts at 0:42)', fr: 'Intro inquiétante, en crescendo (thème principal à 0:42)' } },
       { title: 'Commedia', src: '/avlunun_krali/commedia.mp3', cue: { en: 'Chase scene', fr: 'Scène de poursuite' } },
       { title: 'Frenzy in the Dust', src: '/avlunun_krali/frenzy_in_the_dust.mp3', cue: { en: 'Cleaning scene', fr: 'Scène de nettoyage' } },
       { title: 'Cultivating Chaos', src: '/avlunun_krali/cultivating_chaos.mp3', cue: { en: 'Dramatic tension', fr: 'Tension dramatique' } },
       { title: 'Wrapped & Clumsy', src: '/avlunun_krali/wrapped_n_clumsy.mp3', cue: { en: 'Chase scene II', fr: 'Poursuite II' } },
       { title: 'Pastoral Relief', src: '/avlunun_krali/pastoral_relief.mp3', cue: { en: 'Scene ambience and motif', fr: 'Ambiance de scène et motif' } },
-      { title: 'Prologue', src: '/avlunun_krali/prologue.mp3', cue: { en: 'Rising, unsettling intro', fr: 'Intro inquiétante, en crescendo' } },
       { title: 'Epilogue', src: '/avlunun_krali/epilogue.mp3', cue: { en: 'Finale, with swelling rain', fr: 'Final, avec une pluie grandissante' } },
     ],
   },
@@ -48,7 +48,7 @@ export const projects = [
     name: 'Sovyet Çiçek Laboratuvarı',
     translation: { en: 'Soviet Flower Lab', fr: 'Laboratoire Soviétique' },
     kind: 'stage',
-    role: { en: 'Score and sound effects', fr: 'Musique et effets sonores' },
+    role: { en: 'Original Soundtrack & Sound Design', fr: 'Musique Originale et Création Sonore' },
     event: 'Animus Tiyatro – Short Fest, Pax Sahne',
     year: 2026,
     summary: {
@@ -57,23 +57,23 @@ export const projects = [
     },
     link: { url: 'https://tiyatrolar.com.tr/tiyatro/sovyet-cicek-laboratuvari-veya-cicek-sovyeti', label: 'tiyatrolar.com.tr' },
     tracks: [
+      { title: '5 Min Intro Noise', src: '/sovyet_cicek_laboratuvari/5_min_intro_noise.mp3', cue: { en: 'Escalating pre-show noise', fr: "Bruit d'avant-spectacle, en crescendo" } },
       { title: "Sofiya's Lullaby", src: '/sovyet_cicek_laboratuvari/sofiyas_lullaby.mp3', cue: { en: 'Piano solo, calming the flowers', fr: 'Piano solo, pour apaiser les fleurs' } },
+      { title: 'Fear', src: '/sovyet_cicek_laboratuvari/fear.mp3', cue: { en: 'Flower distress sound effect', fr: 'Détresse des fleurs' } },
       { title: 'Farewell Comrade', src: '/sovyet_cicek_laboratuvari/farewell_comrade.mp3', cue: { en: 'Closing credits and finale', fr: 'Générique de fin' } },
-      { title: 'Fear', src: '/sovyet_cicek_laboratuvari/fear.mp3', cue: { en: 'Plant distress, sound effect', fr: 'Détresse végétale, effet sonore' } },
-      { title: '5 Min Intro Noise', src: '/sovyet_cicek_laboratuvari/5_min_intro_noise.mp3', cue: { en: 'Escalating pre-show drone for the audience', fr: "Drone d'avant-spectacle, en montée, pour le public" } },
     ],
   },
   {
     id: 'rocket-rat',
     name: 'Rocket Rat',
     kind: 'game',
-    role: { en: 'Soundtrack', fr: 'Bande originale' },
+    role: { en: 'Soundtrack & Sound Design', fr: 'Musique Originale et Création Sonore' },
     event: 'Mini Jame Gam #60',
     year: 2026,
-    platform: { en: 'Unity, 2D platformer', fr: 'Unity, jeu de plateforme 2D' },
+    platform: { en: 'Unity', fr: 'Unity' },
     summary: {
-      en: 'High-energy soundtrack composed for a fast-paced 2D pixel-art platformer centered on bazooka-jump mechanics and boss battles.',
-      fr: 'Bande originale énergique composée pour un jeu de plateforme pixel-art 2D basé sur des sauts au bazooka et des combats de boss.',
+      en: 'High-energy soundtrack composed for a fast-paced 2D pixel-art platformer.',
+      fr: 'Musique originale énergique composée pour un jeu de plateforme pixel-art 2D.',
     },
     link: { url: 'https://zh0ranch1k.itch.io/rocket-rat', label: 'itch.io' },
     tracks: [
@@ -85,13 +85,13 @@ export const projects = [
     id: 'final-crystal',
     name: 'The Final Crystal',
     kind: 'game',
-    role: { en: 'Sound design and ambience', fr: 'Sound design et ambiances' },
+    role: { en: 'Sound Design', fr: 'Création Sonore' },
     event: 'Mini Jam 220: Crystal',
     year: 2026,
     platform: { en: 'Unity', fr: 'Unity' },
     summary: {
-      en: 'Full environmental sound design, mine atmosphere loops, act transition stingers, and rhythm-based skill check audio feedback.',
-      fr: "Sound design environnemental complet, boucles d'ambiance minière, transitions d'actes et retours sonores de skill-check rythmiques.",
+      en: 'Mine atmosphere loops, act transitions, and rhythm-based skill check audio feedback.',
+      fr: "Boucles d'ambiance de mine, transitions d'actes et retours sonores de skill-check rythmiques.",
     },
     link: { url: 'https://zh0ranch1k.itch.io/the-final-crystal', label: 'itch.io' },
     tracks: [
@@ -104,7 +104,7 @@ export const projects = [
       title: { en: 'Skill-check feedback', fr: 'Retours de skill-check' },
       hint: {
         en: 'Start a loop above, then trigger these over it to hear how they sit in the mix.',
-        fr: "Lance une boucle ci-dessus, puis déclenche ces sons par-dessus pour entendre comment ils s'intègrent.",
+        fr: "Lancer une boucle ci-dessus, puis déclencher ces sons par-dessus pour entendre comment ils s'intègrent.",
       },
       items: [
         { label: { en: 'Miss', fr: 'Raté' }, src: '/find_the_last_crystal/skill_check_miss.mp3' },
@@ -118,7 +118,7 @@ export const projects = [
     id: 'nine-stages',
     name: 'Nine Stages of Heaven',
     kind: 'game',
-    role: { en: 'Soundtrack', fr: 'Bande originale' },
+    role: { en: 'Soundtrack', fr: 'Musique Originale' },
     event: 'Independent game project',
     year: 2026,
     summary: {
@@ -126,8 +126,24 @@ export const projects = [
       fr: 'Thème de menu principal et musique de fin de jeu dramatique composés pour un projet indépendant.',
     },
     tracks: [
-      { title: 'Main Menu (Main Title)', src: '/nine_stages_of_heaven/main_title.mp3', cue: { en: 'Opening menu theme', fr: "Thème d'ouverture" } },
-      { title: 'Trapped with High Hopes', src: '/nine_stages_of_heaven/trapped_with_high_hopes.mp3', cue: { en: 'Endgame climax', fr: 'Apogée de fin de jeu' } },
+      { title: 'Main Title', src: '/nine_stages_of_heaven/main_title.mp3', cue: { en: 'Opening menu theme', fr: "Thème d'ouverture" } },
+      { title: 'Trapped with High Hopes', src: '/nine_stages_of_heaven/trapped_with_high_hopes.mp3', cue: { en: 'Endgame climax', fr: "Apogée de fin de jeu" } },
+    ],
+  },
+  {
+    id: 'the-tunnels',
+    name: 'The Tunnels',
+    kind: 'game',
+    role: { en: 'Soundtrack & Sound Design', fr: 'Musique Originale et Création Sonore' },
+    event: 'Independent game project',
+    year: 2026,
+    summary: {
+      en: 'Thematic menu composition and climactic late-game soundtrack crafted for an independent game project.',
+      fr: 'Thème de menu principal et musique de fin de jeu dramatique composés pour un projet indépendant.',
+    },
+    tracks: [
+      { title: 'The Tunnels', src: '/the_tunnels/the_tunnels.mp3', cue: { en: '', fr: "" } },
+      { title: 'Zone 085', src: '/the_tunnels/zone_085.mp3', cue: { en: '', fr: "" } },
     ],
   },
 ];
@@ -137,20 +153,20 @@ export const releases = [
     id: 'uncultivated',
     title: 'Uncultivated',
     src: '/uncultivated.mp3',
-    cue: { en: 'Single, concept piece', fr: 'Single, pièce conceptuelle' },
+    cue: { en: 'Single', fr: 'Single' },
   },
   {
     id: 'fine-flow',
     title: 'Fine Flow',
     src: '/fine_flow.mp3',
-    cue: { en: 'Single, instrumental', fr: 'Single, instrumental' },
+    cue: { en: 'Single', fr: 'Single' },
   },
 ];
 
 /** Ana sayfanın en üstünde çalınabilir parça. İstediğin parçayla değiştir. */
 export const featured = {
-  projectId: 'sovyet-cicek',
-  src: '/sovyet_cicek_laboratuvari/sofiyas_lullaby.mp3',
+  projectId: 'nine-stages',
+  src: '/nine_stages_of_heaven/main_title.mp3',
 };
 
 export function displayName(p) {
