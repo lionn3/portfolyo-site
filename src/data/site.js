@@ -1,7 +1,7 @@
 export const site = {
   name: 'Arhan Bora Egemen',
   url: 'https://www.arhanboraegemen.com',
-  email: 'arhanboraegemen.contact@gmail.com',
+  email: 'contact@arhanboraegemen.com',
   links: {
     spotify: { label: 'Spotify', url: 'https://open.spotify.com/artist/3ikPEwtHJ0Gjb5OxHxK1As' },
     apple: { label: 'Apple Music', url: 'https://music.apple.com/artist/arhan-bora-egemen/6807524140' },
