@@ -21,6 +21,7 @@ const COVERS = [
   ['uncultivated', 'uncultivated.jpg'],
   ['fine-flow', 'fine_flow.jpg'],
   ['the-tunnels', 'the_tunnels/cover.jpg'],
+  ['fine-flow-ii', 'fine_flow_ii.jpg'],
 ];
 
 function run(cmd, args) {

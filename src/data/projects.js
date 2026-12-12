@@ -161,6 +161,12 @@ export const releases = [
     src: '/fine_flow.mp3',
     cue: { en: 'Single', fr: 'Single' },
   },
+  {
+    id: 'fine-flow-ii',
+    title: 'Fine Flow II',
+    src: '/fine_flow_ii.mp3',
+    cue: { en: 'Single', fr: 'Single' },
+  },
 ];
 
 /** Ana sayfanın en üstünde çalınabilir parça. İstediğin parçayla değiştir. */
