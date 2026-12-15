@@ -61,6 +61,7 @@ export const projects = [
       { title: "Sofiya's Lullaby", src: '/sovyet_cicek_laboratuvari/sofiyas_lullaby.mp3', cue: { en: 'Piano solo, calming the flowers', fr: 'Piano solo, pour apaiser les fleurs' } },
       { title: 'Fear', src: '/sovyet_cicek_laboratuvari/fear.mp3', cue: { en: 'Flower distress sound effect', fr: 'Détresse des fleurs' } },
       { title: 'Farewell Comrade', src: '/sovyet_cicek_laboratuvari/farewell_comrade.mp3', cue: { en: 'Closing credits and finale', fr: 'Générique de fin' } },
+      { title: 'Bonus Track', src: '/sovyet_cicek_laboratuvari/bonus_track.mp3', cue: { en: '', fr: '' } },
     ],
   },
   {
