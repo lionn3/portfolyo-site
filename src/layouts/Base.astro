@@ -62,7 +62,39 @@ const L = site.links;
   <body>
     <a class="skip" href="#main"><T en="Skip to content" fr="Aller au contenu" /></a>
     <header class="wrap site-nav">
-      <a class="wordmark" href="/">Arhan Bora Egemen</a>
+      <div class="nav-brand">
+        <a class="wordmark" href="/">Arhan Bora Egemen</a>
+        <ul class="nav-platforms" aria-label="Streaming">
+          <li>
+            <a href={L.spotify.url} target="_blank" rel="noopener" aria-label={L.spotify.label} title={L.spotify.label}>
+              <svg viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M6.5 9.3c3.6-1.1 7.8-.7 11 1.1" />
+                <path d="M7.4 12.7c3-.9 6.5-.6 9.1.9" />
+                <path d="M8.4 16c2.4-.7 5.2-.5 7.2.7" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href={L.apple.url} target="_blank" rel="noopener" aria-label={L.apple.label} title={L.apple.label}>
+              <svg viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true">
+                <rect x="2.5" y="2.5" width="19" height="19" rx="4.5" />
+                <circle cx="8.7" cy="16.1" r="1.55" />
+                <circle cx="15.1" cy="14.7" r="1.55" />
+                <path d="M10.25 16.1V8.4l6.4-1.4v7.7" />
+              </svg>
+            </a>
+          </li>
+          <li>
+            <a href={L.youtube.url} target="_blank" rel="noopener" aria-label={L.youtube.label} title={L.youtube.label}>
+              <svg viewBox="0 0 24 24" shape-rendering="geometricPrecision" aria-hidden="true">
+                <rect x="1.5" y="4.7" width="21" height="14.6" rx="4.2" />
+                <path d="M10 9.1l5.2 2.9-5.2 2.9V9.1z" />
+              </svg>
+            </a>
+          </li>
+        </ul>
+      </div>
       <nav class="nav-right" aria-label="Main">
         <ul class="nav-links">
           <li><a href="/#works"><T en="Works" fr="Projets" /></a></li>

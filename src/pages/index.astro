@@ -7,7 +7,6 @@ import { projects, releases, featured, kindLabel, displayName } from '../data/pr
 import { site } from '../data/site.js';
 import { getMeta } from '../lib/waveform.js';
 
-const L = site.links;
 const groups = ['stage', 'game'].map((kind) => ({
   kind,
   label: kindLabel[kind],
@@ -92,13 +91,6 @@ const jsonLd = {
   <section class="wrap section" id="releases">
     <div class="section-head">
       <h2 class="h2"><T en="Releases" fr="Sorties" /></h2>
-      <p class="meta">
-        <T en="Also on" fr="Aussi sur" />
-        {' '}<a href={L.spotify.url} target="_blank" rel="noopener">{L.spotify.label}</a>,
-        {' '}<a href={L.apple.url} target="_blank" rel="noopener">{L.apple.label}</a>,
-        {' '}<a href={L.youtube.url} target="_blank" rel="noopener">{L.youtube.label}</a>
-        {' '}<T en="and other streaming platforms." fr="et d'autres plateformes." />
-      </p>
     </div>
     <div class="cuesheet" id="releases-queue" data-queue>
       {releases.map((r) => (
