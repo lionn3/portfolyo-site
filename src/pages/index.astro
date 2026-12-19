@@ -132,20 +132,26 @@ const jsonLd = {
         </div>
         <p class="contact"><a href={`mailto:${site.email}`}>{site.email}</a></p>
       </div>
-      <div class="about-side">
-        <div>
-          <h3><T en="Tools" fr="Outils" /></h3>
-          <ul>
-            {site.tools.map((t, i) => <li><T en={t} fr={site.toolsFr[i]} /></li>)}
-          </ul>
+      {(site.tools.length > 0 || site.domains.en.length > 0) && (
+        <div class="about-side">
+          {site.tools.length > 0 && (
+            <div>
+              <h3><T en="Tools" fr="Outils" /></h3>
+              <ul>
+                {site.tools.map((t, i) => <li><T en={t} fr={site.toolsFr[i]} /></li>)}
+              </ul>
+            </div>
+          )}
+          {site.domains.en.length > 0 && (
+            <div>
+              <h3><T en="Areas" fr="Domaines" /></h3>
+              <ul>
+                {site.domains.en.map((d, i) => <li><T en={d} fr={site.domains.fr[i]} /></li>)}
+              </ul>
+            </div>
+          )}
         </div>
-        <div>
-          <h3><T en="Areas" fr="Domaines" /></h3>
-          <ul>
-            {site.domains.en.map((d, i) => <li><T en={d} fr={site.domains.fr[i]} /></li>)}
-          </ul>
-        </div>
-      </div>
+      )}
     </div>
   </section>
 </Base>
